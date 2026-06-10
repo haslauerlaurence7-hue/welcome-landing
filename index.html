@@ -4,42 +4,232 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome</title>
+  <meta name="description" content="A calm little corner of the internet." />
   <style>
+    :root {
+      --bg: #f4f4f5;
+      --bg-soft: #fafafa;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --text: #27272a;
+      --muted: #71717a;
+      --faint: #a1a1aa;
+      --accent: #6366f1;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 30px rgba(24, 24, 27, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --bg-soft: #1c1c1f;
+        --surface: #232327;
+        --border: #2e2e33;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --faint: #71717a;
+        --accent: #818cf8;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      height: 100%;
+    html { scroll-behavior: smooth; }
+    body {
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 300;
     }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f4f4f5;
-      color: #3f3f46;
+
+    /* Entrance animation */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    main {
-      text-align: center;
-      padding: 2rem;
+    .reveal {
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.18s; }
+    .d3 { animation-delay: 0.31s; }
+    .d4 { animation-delay: 0.44s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; opacity: 1; }
+      html { scroll-behavior: auto; }
+    }
+
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; letter-spacing: -0.01em; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #c084fc);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    .nav-links { display: flex; gap: 1.6rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 560px) { .nav-links { display: none; } }
+
+    /* Hero */
+    header { padding: 7rem 0 5rem; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 1.4rem;
     }
     h1 {
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      color: #27272a;
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      font-weight: 200; letter-spacing: -0.03em; line-height: 1.02;
+      color: var(--text);
     }
-    p {
-      margin-top: 1rem;
-      font-size: 1.125rem;
-      font-weight: 300;
-      color: #71717a;
+    .lede {
+      max-width: 540px; margin: 1.6rem auto 0;
+      font-size: 1.2rem; color: var(--muted);
     }
+    .cta { margin-top: 2.6rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem; border-radius: 999px;
+      font-size: 0.95rem; font-weight: 400; text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-ghost { color: var(--text); border: 1px solid var(--border); background: var(--surface); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--faint); }
+
+    /* Cards */
+    section { padding: 4rem 0; }
+    .section-title { text-align: center; margin-bottom: 2.8rem; }
+    .section-title h2 { font-size: 1.9rem; font-weight: 300; letter-spacing: -0.02em; }
+    .section-title p { color: var(--muted); margin-top: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.6rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .card .ico {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center; margin-bottom: 1rem;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      font-size: 1.2rem;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Quote band */
+    .band {
+      background: var(--bg-soft); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .band blockquote {
+      max-width: 700px; margin: 0 auto; text-align: center;
+      font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 200;
+      letter-spacing: -0.01em; line-height: 1.4;
+    }
+    .band cite { display: block; margin-top: 1.2rem; font-size: 0.95rem; color: var(--faint); font-style: normal; }
+
+    /* Footer */
+    footer { padding: 3rem 0; text-align: center; border-top: 1px solid var(--border); }
+    footer p { color: var(--faint); font-size: 0.9rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Welcome</h1>
-    <p>Glad you're here.</p>
-  </main>
+  <nav>
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span> welcome</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Highlights</a>
+        <a href="#contact">Say hi</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <span class="eyebrow reveal d1">A calm corner of the internet</span>
+      <h1 class="reveal d2">Welcome</h1>
+      <p class="lede reveal d3">Glad you're here. This little page is quiet on purpose — soft edges, light type, and room to breathe.</p>
+      <div class="cta reveal d4">
+        <a class="btn btn-primary" href="#about">Look around →</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Built to feel effortless</h2>
+        <p>Nothing loud. Just the essentials, laid out gently.</p>
+      </div>
+      <div class="grid" id="features">
+        <div class="card">
+          <div class="ico">🌿</div>
+          <h3>Calm by design</h3>
+          <p>A muted palette and light weights keep things soft on the eyes — day or night.</p>
+        </div>
+        <div class="card">
+          <div class="ico">⚡</div>
+          <h3>Fast &amp; tiny</h3>
+          <p>One file, no frameworks. It loads in a blink and works everywhere.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌗</div>
+          <h3>Adapts to you</h3>
+          <p>Light and dark themes follow your system automatically. No switch needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section>
+      <div class="wrap">
+        <blockquote>
+          "Simplicity is the keynote of all true elegance."
+          <cite>— Coco Chanel</cite>
+        </blockquote>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Say hi</h2>
+        <p>This page is a starting point — easy to grow into whatever you need.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:haslauer.laurence7@gmail.com">Send a message →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Made with care · <a href="https://github.com/haslauerlaurence7-hue/welcome-landing" target="_blank" rel="noopener">View source</a></p>
+    </div>
+  </footer>
 </body>
 </html>
